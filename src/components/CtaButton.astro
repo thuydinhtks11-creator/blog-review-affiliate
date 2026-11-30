@@ -1,0 +1,12 @@
+---
+interface Props {
+  href: string;
+  text?: string;
+}
+
+const { href, text = 'Xem giá tốt nhất' } = Astro.props;
+---
+
+<div class="cta-row">
+  <a class="cta-button" href={href} rel="sponsored nofollow noopener" target="_blank">{text}</a>
+</div>

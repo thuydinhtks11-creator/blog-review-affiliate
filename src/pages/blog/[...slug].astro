@@ -1,0 +1,42 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProsCons from '../../components/ProsCons.astro';
+import CtaButton from '../../components/CtaButton.astro';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog');
+  return posts.map((post) => ({
+    params: { slug: post.slug },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await post.render();
+const dateText = post.data.pubDate.toLocaleDateString('vi-VN', {
+  day: '2-digit',
+  month: '2-digit',
+  year: 'numeric',
+});
+---
+
+<BaseLayout title={`${post.data.title} — Blog Review`} description={post.data.description}>
+  <article class="post">
+    <div class="post-meta">{post.data.category} · {dateText}</div>
+    <h1>{post.data.title}</h1>
+    <p>{post.data.description}</p>
+
+    <div class="disclosure">
+      Disclosure: bài viết có thể chứa liên kết affiliate. Nếu bạn mua qua liên kết này, blog có thể nhận hoa hồng mà không làm tăng giá bạn trả.
+    </div>
+
+    <CtaButton href={post.data.affiliateUrl} text={post.data.ctaText} />
+
+    <ProsCons pros={post.data.pros} cons={post.data.cons} />
+
+    <Content />
+
+    <CtaButton href={post.data.affiliateUrl} text={post.data.ctaText} />
+  </article>
+</BaseLayout>

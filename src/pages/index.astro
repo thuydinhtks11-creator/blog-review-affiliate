@@ -1,0 +1,27 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PostCard from '../components/PostCard.astro';
+
+const posts = (await getCollection('blog')).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+);
+---
+
+<BaseLayout title="Blog Review — Review sản phẩm dễ chọn">
+  <section class="hero">
+    <h1>Review sản phẩm, chọn nhanh không rối</h1>
+    <p>Mỗi bài tóm tắt tiêu chí chọn, ưu và nhược điểm rõ ràng để bạn quyết định trong vài phút.</p>
+  </section>
+  <section class="post-list">
+    {posts.map((post) => (
+      <PostCard
+        slug={post.slug}
+        title={post.data.title}
+        description={post.data.description}
+        pubDate={post.data.pubDate}
+        category={post.data.category}
+      />
+    ))}
+  </section>
+</BaseLayout>

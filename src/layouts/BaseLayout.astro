@@ -1,0 +1,40 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description = 'Blog review sản phẩm với tiêu chí chọn rõ ràng, dễ đọc trên điện thoại.' } = Astro.props;
+---
+
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="/">Blog Review</a>
+        <nav class="site-nav">
+          <a href="/">Trang chủ</a>
+          <a href="/affiliate-disclosure/">Disclosure</a>
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <p>Blog Review chia sẻ tiêu chí chọn sản phẩm để bạn quyết định nhanh hơn. Một số liên kết trên trang là liên kết affiliate; xem <a href="/affiliate-disclosure/">Affiliate Disclosure</a>.</p>
+      </div>
+    </footer>
+  </body>
+</html>
