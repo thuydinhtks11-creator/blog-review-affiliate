@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PostCard from '../../components/PostCard.astro';
+import { categorySlugImages, heroImage as fallbackHeroImage } from '../../lib/images';
 
 const categories = [
   { name: 'Face Skincare', slug: 'face-skincare', description: 'Simple AM/PM order and label checks before you buy.' },
@@ -23,8 +24,7 @@ export function getStaticPaths() {
 
 const { category } = Astro.props;
 const posts = (await getCollection('blog', ({ data }) => !data.draft && data.category === category.name)).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
-const categoryImages: Record<string, string> = { 'face-skincare': '/images/face.svg', body: '/images/body.svg', makeup: '/images/makeup.svg', nail: '/images/nail.svg', lash: '/images/lash.svg' };
-const heroImage = categoryImages[category.slug] ?? '/images/hero.svg';
+const heroImage = categorySlugImages[category.slug] ?? fallbackHeroImage;
 ---
 <BaseLayout title={`${category.name} — Blushlyra`} description={category.description}>
   <section class="hero"><p class="pill">{category.name}</p><h1>{category.name}</h1><p>{category.description}</p><img class="hero-image" src={heroImage} alt="" /></section>

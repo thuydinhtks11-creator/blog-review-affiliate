@@ -5,6 +5,7 @@ import ProsCons from '../../components/ProsCons.astro';
 import CtaButton from '../../components/CtaButton.astro';
 import ProductCards from '../../components/ProductCards.astro';
 import PostCard from '../../components/PostCard.astro';
+import { articleImages, categoryImages, heroImage as fallbackHeroImage } from '../../lib/images';
 
 export async function getStaticPaths() {
   const posts = await getCollection('blog', ({ data }) => !data.draft);
@@ -15,8 +16,7 @@ const { post } = Astro.props;
 const { Content } = await post.render();
 const dateText = post.data.pubDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
 const related = (await getCollection('blog', ({ data }) => !data.draft && data.category === post.data.category)).filter((item) => item.slug !== post.slug);
-const categoryImages: Record<string, string> = { 'Face Skincare': '/images/face.svg', Body: '/images/body.svg', Makeup: '/images/makeup.svg', Nail: '/images/nail.svg', Lash: '/images/lash.svg' };
-const heroImage = categoryImages[post.data.category] ?? '/images/hero.svg';
+const heroImage = articleImages[post.slug] ?? categoryImages[post.data.category] ?? fallbackHeroImage;
 ---
 <BaseLayout title={`${post.data.title} — Blushlyra`} description={post.data.description}>
   <article class="post">

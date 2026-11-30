@@ -1,15 +1,9 @@
 ---
+import { articleImages, categoryImages, heroImage } from '../lib/images';
 interface Props { slug: string; title: string; description: string; pubDate: Date; category: string; }
 const { slug, title, description, pubDate, category } = Astro.props;
 const dateText = pubDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
-const images: Record<string, string> = {
-  'Face Skincare': '/images/face.svg',
-  Body: '/images/body.svg',
-  Makeup: '/images/makeup.svg',
-  Nail: '/images/nail.svg',
-  Lash: '/images/lash.svg',
-};
-const image = images[category] ?? '/images/hero.svg';
+const image = articleImages[slug] ?? categoryImages[category] ?? heroImage;
 ---
 <article class="post-card">
   <a class="card-media" href={`/blog/${slug}/`} aria-label={title}><img src={image} alt="" loading="lazy" /></a>

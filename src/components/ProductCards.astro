@@ -1,20 +1,14 @@
 ---
+import { heroImage, productImages } from '../lib/images';
 interface ProductType { name: string; specs: string; }
 interface Props { products: ProductType[]; category?: string; }
 const { products, category = '' } = Astro.props;
-const images: Record<string, string> = {
-  'Face Skincare': '/images/face.svg',
-  Body: '/images/body.svg',
-  Makeup: '/images/makeup.svg',
-  Nail: '/images/nail.svg',
-  Lash: '/images/lash.svg',
-};
-const image = images[category] ?? '/images/hero.svg';
+const pool = productImages[category] ?? [heroImage];
 ---
 <section class="product-grid" aria-label="Product types to compare">
   {products.map((product, index) => (
     <article class="product-card">
-      <img class="product-image" src={image} alt="" loading="lazy" style={`object-position:${index === 1 ? 'center 35%' : index === 2 ? 'center 70%' : 'center'}`} />
+      <img class="product-image" src={pool[index % pool.length]} alt="" loading="lazy" style={`object-position:${index === 1 ? 'center 35%' : index === 2 ? 'center 70%' : 'center'}`} />
       <h3>{product.name}</h3>
       <p>{product.specs.split('·').map((spec) => <span class="spec">{spec.trim()}</span>)}</p>
       <span class="cta-button cta-disabled product-cta" aria-disabled="true">Check on Amazon</span>

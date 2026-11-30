@@ -2,14 +2,15 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PostCard from '../components/PostCard.astro';
+import { categoryImages, heroImage } from '../lib/images';
 
 const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 const categories = [
-  ['Face Skincare', 'face-skincare', 'AM/PM order and label checks.', '/images/face.svg'],
-  ['Body', 'body', 'After-shower routines and texture choices.', '/images/body.svg'],
-  ['Makeup', 'makeup', 'Beginner routines by finish and format.', '/images/makeup.svg'],
-  ['Nail', 'nail', 'Press-on fit and gentle removal checks.', '/images/nail.svg'],
-  ['Lash', 'lash', 'Clusters and mascara for natural routines.', '/images/lash.svg'],
+  ['Face Skincare', 'face-skincare', 'AM/PM order and label checks.', categoryImages['Face Skincare']],
+  ['Body', 'body', 'After-shower routines and texture choices.', categoryImages.Body],
+  ['Makeup', 'makeup', 'Beginner routines by finish and format.', categoryImages.Makeup],
+  ['Nail', 'nail', 'Press-on fit and gentle removal checks.', categoryImages.Nail],
+  ['Lash', 'lash', 'Clusters and mascara for natural routines.', categoryImages.Lash],
 ];
 ---
 <BaseLayout title="Blushlyra — Simple K-beauty-inspired routines">
@@ -17,7 +18,7 @@ const categories = [
     <p class="pill">From Pinterest to a clear routine</p>
     <h1>Simple K-beauty-inspired routines for everyday beauty</h1>
     <p>Choose makeup, skincare, body, nail and lash product types by texture, finish, fit and label checks — without hand-typed prices, ratings or tested-product claims.</p>
-    <img class="hero-image" src="/images/hero.svg" alt="Soft editorial illustration of unbranded beauty product types" />
+    <img class="hero-image" src={heroImage} alt="Young woman with clean everyday makeup" />
   </section>
   <div class="disclosure"><strong>Affiliate disclosure:</strong> As an Amazon Associate I earn from qualifying purchases. Amazon buttons are placeholders until Associates approval.</div>
   <section>
