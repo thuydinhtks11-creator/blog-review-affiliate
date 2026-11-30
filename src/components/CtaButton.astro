@@ -5,4 +5,5 @@ const isPlaceholder = href === '#';
 ---
 <div class="cta-row">
   {isPlaceholder ? <span class="cta-button cta-disabled" aria-disabled="true">{text}</span> : <a class="cta-button" href={href} rel="sponsored nofollow noopener" target="_blank">{text}</a>}
+  {isPlaceholder && <p class="cta-note">Button preview only — the Amazon link is added after Associates approval.</p>}
 </div>

@@ -15,16 +15,19 @@ const { post } = Astro.props;
 const { Content } = await post.render();
 const dateText = post.data.pubDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
 const related = (await getCollection('blog', ({ data }) => !data.draft && data.category === post.data.category)).filter((item) => item.slug !== post.slug);
+const categoryImages: Record<string, string> = { 'Face Skincare': '/images/face.svg', Body: '/images/body.svg', Makeup: '/images/makeup.svg', Nail: '/images/nail.svg', Lash: '/images/lash.svg' };
+const heroImage = categoryImages[post.data.category] ?? '/images/hero.svg';
 ---
 <BaseLayout title={`${post.data.title} — Blushlyra`} description={post.data.description}>
   <article class="post">
     <div class="post-meta">{post.data.category} · {dateText}</div>
     <h1>{post.data.title}</h1>
     <p>{post.data.description}</p>
+    <img class="article-hero" src={heroImage} alt="" />
     <div class="disclosure"><strong>Disclosure:</strong> As an Amazon Associate I earn from qualifying purchases. This guide compares product types and listing details; it does not claim that products were personally tested.</div>
     {post.data.quickAnswer.length > 0 && <section class="quick"><h2>Quick answer</h2><ul>{post.data.quickAnswer.map((item) => <li>{item}</li>)}</ul></section>}
     <h2>Product types to compare first</h2>
-    <ProductCards products={post.data.productTypes} />
+    <ProductCards products={post.data.productTypes} category={post.data.category} />
     <CtaButton href={post.data.affiliateUrl} text={post.data.ctaText} />
     <ProsCons pros={post.data.pros} cons={post.data.cons} />
     <Content />

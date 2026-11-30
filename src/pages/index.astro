@@ -5,11 +5,11 @@ import PostCard from '../components/PostCard.astro';
 
 const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 const categories = [
-  ['Face Skincare', 'face-skincare', 'AM/PM order and label checks.'],
-  ['Body', 'body', 'After-shower routines and texture choices.'],
-  ['Makeup', 'makeup', 'Beginner routines by finish and format.'],
-  ['Nail', 'nail', 'Press-on fit and gentle removal checks.'],
-  ['Lash', 'lash', 'Clusters and mascara for natural routines.'],
+  ['Face Skincare', 'face-skincare', 'AM/PM order and label checks.', '/images/face.svg'],
+  ['Body', 'body', 'After-shower routines and texture choices.', '/images/body.svg'],
+  ['Makeup', 'makeup', 'Beginner routines by finish and format.', '/images/makeup.svg'],
+  ['Nail', 'nail', 'Press-on fit and gentle removal checks.', '/images/nail.svg'],
+  ['Lash', 'lash', 'Clusters and mascara for natural routines.', '/images/lash.svg'],
 ];
 ---
 <BaseLayout title="Blushlyra — Simple K-beauty-inspired routines">
@@ -17,12 +17,13 @@ const categories = [
     <p class="pill">From Pinterest to a clear routine</p>
     <h1>Simple K-beauty-inspired routines for everyday beauty</h1>
     <p>Choose makeup, skincare, body, nail and lash product types by texture, finish, fit and label checks — without hand-typed prices, ratings or tested-product claims.</p>
+    <img class="hero-image" src="/images/hero.svg" alt="Soft editorial illustration of unbranded beauty product types" />
   </section>
   <div class="disclosure"><strong>Affiliate disclosure:</strong> As an Amazon Associate I earn from qualifying purchases. Amazon buttons are placeholders until Associates approval.</div>
   <section>
     <h2>Browse by need</h2>
     <div class="post-list">
-      {categories.map(([name, slug, desc]) => <article class="post-card"><h2><a href={`/category/${slug}/`}>{name}</a></h2><p>{desc}</p><a class="read-more" href={`/category/${slug}/`}>Open {name} →</a></article>)}
+      {categories.map(([name, slug, desc, image]) => <article class="post-card"><a class="card-media" href={`/category/${slug}/`} aria-label={name}><img src={image} alt="" loading="lazy" /></a><h2><a href={`/category/${slug}/`}>{name}</a></h2><p>{desc}</p><a class="read-more" href={`/category/${slug}/`}>Open {name} →</a></article>)}
     </div>
   </section>
   <section>
