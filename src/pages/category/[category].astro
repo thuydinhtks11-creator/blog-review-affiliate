@@ -1,0 +1,30 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostCard from '../../components/PostCard.astro';
+
+const categories = [
+  { name: 'Face Skincare', slug: 'face-skincare', description: 'Simple AM/PM order and label checks before you buy.' },
+  { name: 'Body', slug: 'body', description: 'After-shower routines and texture choices for lotion, butter and oil.' },
+  { name: 'Makeup', slug: 'makeup', description: 'Beginner routines and small makeup-bag decisions by finish and format.' },
+  { name: 'Nail', slug: 'nail', description: 'Press-on fit, hand care and gentle removal checks.' },
+  { name: 'Lash', slug: 'lash', description: 'Clusters and mascara choices for natural, comfortable routines.' },
+];
+
+export function getStaticPaths() {
+  return [
+    { params: { category: 'face-skincare' }, props: { category: { name: 'Face Skincare', slug: 'face-skincare', description: 'Simple AM/PM order and label checks before you buy.' } } },
+    { params: { category: 'body' }, props: { category: { name: 'Body', slug: 'body', description: 'After-shower routines and texture choices for lotion, butter and oil.' } } },
+    { params: { category: 'makeup' }, props: { category: { name: 'Makeup', slug: 'makeup', description: 'Beginner routines and small makeup-bag decisions by finish and format.' } } },
+    { params: { category: 'nail' }, props: { category: { name: 'Nail', slug: 'nail', description: 'Press-on fit, hand care and gentle removal checks.' } } },
+    { params: { category: 'lash' }, props: { category: { name: 'Lash', slug: 'lash', description: 'Clusters and mascara choices for natural, comfortable routines.' } } },
+  ];
+}
+
+const { category } = Astro.props;
+const posts = (await getCollection('blog', ({ data }) => !data.draft && data.category === category.name)).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+---
+<BaseLayout title={`${category.name} — Blushlyra`} description={category.description}>
+  <section class="hero"><p class="pill">{category.name}</p><h1>{category.name}</h1><p>{category.description}</p></section>
+  <div class="post-list">{posts.map((post) => <PostCard slug={post.slug} title={post.data.title} description={post.data.description} pubDate={post.data.pubDate} category={post.data.category} />)}</div>
+</BaseLayout>

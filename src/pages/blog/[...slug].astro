@@ -3,40 +3,32 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ProsCons from '../../components/ProsCons.astro';
 import CtaButton from '../../components/CtaButton.astro';
+import ProductCards from '../../components/ProductCards.astro';
+import PostCard from '../../components/PostCard.astro';
 
 export async function getStaticPaths() {
-  const posts = await getCollection('blog');
-  return posts.map((post) => ({
-    params: { slug: post.slug },
-    props: { post },
-  }));
+  const posts = await getCollection('blog', ({ data }) => !data.draft);
+  return posts.map((post) => ({ params: { slug: post.slug }, props: { post } }));
 }
 
 const { post } = Astro.props;
 const { Content } = await post.render();
-const dateText = post.data.pubDate.toLocaleDateString('vi-VN', {
-  day: '2-digit',
-  month: '2-digit',
-  year: 'numeric',
-});
+const dateText = post.data.pubDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+const related = (await getCollection('blog', ({ data }) => !data.draft && data.category === post.data.category)).filter((item) => item.slug !== post.slug);
 ---
-
-<BaseLayout title={`${post.data.title} — Blog Review`} description={post.data.description}>
+<BaseLayout title={`${post.data.title} — Blushlyra`} description={post.data.description}>
   <article class="post">
     <div class="post-meta">{post.data.category} · {dateText}</div>
     <h1>{post.data.title}</h1>
     <p>{post.data.description}</p>
-
-    <div class="disclosure">
-      Disclosure: bài viết có thể chứa liên kết affiliate. Nếu bạn mua qua liên kết này, blog có thể nhận hoa hồng mà không làm tăng giá bạn trả.
-    </div>
-
+    <div class="disclosure"><strong>Disclosure:</strong> As an Amazon Associate I earn from qualifying purchases. This guide compares product types and listing details; it does not claim that products were personally tested.</div>
+    {post.data.quickAnswer.length > 0 && <section class="quick"><h2>Quick answer</h2><ul>{post.data.quickAnswer.map((item) => <li>{item}</li>)}</ul></section>}
+    <h2>Product types to compare first</h2>
+    <ProductCards products={post.data.productTypes} />
     <CtaButton href={post.data.affiliateUrl} text={post.data.ctaText} />
-
     <ProsCons pros={post.data.pros} cons={post.data.cons} />
-
     <Content />
-
     <CtaButton href={post.data.affiliateUrl} text={post.data.ctaText} />
+    {related.length > 0 && <section><h2>Related guides</h2><div class="post-list">{related.map((item) => <PostCard slug={item.slug} title={item.data.title} description={item.data.description} pubDate={item.data.pubDate} category={item.data.category} />)}</div></section>}
   </article>
 </BaseLayout>

@@ -1,19 +1,11 @@
 ---
-interface Props {
-  slug: string;
-  title: string;
-  description: string;
-  pubDate: Date;
-  category: string;
-}
-
+interface Props { slug: string; title: string; description: string; pubDate: Date; category: string; }
 const { slug, title, description, pubDate, category } = Astro.props;
-const dateText = pubDate.toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric' });
+const dateText = pubDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
 ---
-
 <article class="post-card">
   <div class="meta">{category} · {dateText}</div>
   <h2><a href={`/blog/${slug}/`}>{title}</a></h2>
   <p>{description}</p>
-  <a class="read-more" href={`/blog/${slug}/`}>Đọc review →</a>
+  <a class="read-more" href={`/blog/${slug}/`}>Read guide →</a>
 </article>

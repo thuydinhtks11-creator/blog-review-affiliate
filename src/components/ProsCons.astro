@@ -1,31 +1,8 @@
 ---
-interface Props {
-  pros: string[];
-  cons: string[];
-}
-
+interface Props { pros: string[]; cons: string[]; }
 const { pros, cons } = Astro.props;
 ---
-
 <table class="pros-cons">
-  <thead>
-    <tr>
-      <th class="pros">Ưu điểm</th>
-      <th class="cons">Nhược điểm</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>
-        <ul>
-          {pros.map((item) => <li>{item}</li>)}
-        </ul>
-      </td>
-      <td>
-        <ul>
-          {cons.map((item) => <li>{item}</li>)}
-        </ul>
-      </td>
-    </tr>
-  </tbody>
+  <thead><tr><th class="pros">Good fit when</th><th class="cons">Pause when</th></tr></thead>
+  <tbody><tr><td><ul>{pros.map((item) => <li>{item}</li>)}</ul></td><td><ul>{cons.map((item) => <li>{item}</li>)}</ul></td></tr></tbody>
 </table>

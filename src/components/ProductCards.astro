@@ -1,0 +1,14 @@
+---
+interface ProductType { name: string; specs: string; }
+interface Props { products: ProductType[]; }
+const { products } = Astro.props;
+---
+<section class="product-grid" aria-label="Product types to compare">
+  {products.map((product) => (
+    <article class="product-card">
+      <h3>{product.name}</h3>
+      <p>{product.specs.split('·').map((spec) => <span class="spec">{spec.trim()}</span>)}</p>
+      <p class="meta">Amazon link will be added after Associates approval. Check current price, shade or size range and return terms on Amazon.</p>
+    </article>
+  ))}
+</section>

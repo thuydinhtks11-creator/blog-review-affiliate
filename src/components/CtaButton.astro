@@ -1,12 +1,8 @@
 ---
-interface Props {
-  href: string;
-  text?: string;
-}
-
-const { href, text = 'Xem giá tốt nhất' } = Astro.props;
+interface Props { href: string; text?: string; }
+const { href, text = 'Check on Amazon' } = Astro.props;
+const isPlaceholder = href === '#';
 ---
-
 <div class="cta-row">
-  <a class="cta-button" href={href} rel="sponsored nofollow noopener" target="_blank">{text}</a>
+  {isPlaceholder ? <span class="cta-button cta-disabled" aria-disabled="true">{text}</span> : <a class="cta-button" href={href} rel="sponsored nofollow noopener" target="_blank">{text}</a>}
 </div>

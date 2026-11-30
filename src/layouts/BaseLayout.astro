@@ -1,16 +1,14 @@
 ---
 import '../styles/global.css';
 
-interface Props {
-  title: string;
-  description?: string;
-}
-
-const { title, description = 'Blog review sản phẩm với tiêu chí chọn rõ ràng, dễ đọc trên điện thoại.' } = Astro.props;
+interface Props { title: string; description?: string; }
+const { title, description = 'Blushlyra: simple K-beauty-inspired makeup, skincare, body, nail and lash routines.' } = Astro.props;
+const categories = [
+  ['Face Skincare', 'face-skincare'], ['Body', 'body'], ['Makeup', 'makeup'], ['Nail', 'nail'], ['Lash', 'lash'],
+];
 ---
-
 <!doctype html>
-<html lang="vi">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -20,20 +18,23 @@ const { title, description = 'Blog review sản phẩm với tiêu chí chọn r
   </head>
   <body>
     <header class="site-header">
-      <div class="wrap">
-        <a class="brand" href="/">Blog Review</a>
+      <div class="wrap mast">
+        <a class="brand" href="/">BLUSHLYRA</a>
+        <div class="tagline">Simple beauty routines</div>
         <nav class="site-nav">
-          <a href="/">Trang chủ</a>
-          <a href="/affiliate-disclosure/">Disclosure</a>
+          <a href="/">Home</a>
+          {categories.map(([name, slug]) => <a href={`/category/${slug}/`}>{name}</a>)}
+          <a href="/blog/">Blog</a>
+          <a href="/about/">About</a>
         </nav>
       </div>
     </header>
-    <main class="wrap">
-      <slot />
-    </main>
+    <main class="wrap"><slot /></main>
     <footer class="site-footer">
       <div class="wrap">
-        <p>Blog Review chia sẻ tiêu chí chọn sản phẩm để bạn quyết định nhanh hơn. Một số liên kết trên trang là liên kết affiliate; xem <a href="/affiliate-disclosure/">Affiliate Disclosure</a>.</p>
+        <p><strong>Blushlyra</strong> shares simple product-type checks for everyday beauty routines.</p>
+        <p><a href="/about/">About</a> · <a href="/contact/">Contact</a> · <a href="/privacy-policy/">Privacy Policy</a> · <a href="/affiliate-disclosure/">Affiliate Disclosure</a></p>
+        <p>As an Amazon Associate I earn from qualifying purchases. Prices and availability are checked on Amazon after Associates approval; Blushlyra does not publish hand-typed prices or ratings.</p>
       </div>
     </footer>
   </body>
